@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Takı Dükkanı - Müşteri & Satış Defteri</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TEMA DEĞİŞTİRME BUTONU -->
+    <button id="theme-toggle">🌙 Karanlık Mod</button>
+
+    <div class="container">
+        <h1>💎 Takı Dükkanı Yönetim Sistemi</h1>
+
+        <!-- 1. MÜŞTERİ DEFTERİ (AÇILIR/KAPANIR) -->
+        <section class="card">
+            <h2 class="collapsible-header" id="customer-toggle">
+                <span>👤 Müşteri Kaydı</span>
+                <span class="toggle-arrow" id="customer-arrow">▼</span>
+            </h2>
+            <div id="customer-content" class="collapsible-content">
+                <form id="customer-form">
+                    <input type="text" id="cust-name" placeholder="Adı Soyadı *" required>
+                    <input type="tel" id="cust-phone" placeholder="Telefon No *" required>
+                    <input type="email" id="cust-email" placeholder="E-Mail (Opsiyonel)">
+                    <button type="submit">Müşteri Ekle</button>
+                </form>
+
+                <h3>Müşteri Listesi</h3>
+                <ul id="customer-list"></ul>
+            </div>
+        </section>
+
+        <!-- 2. SATIŞ DEFTERİ -->
+        <section class="card">
+            <h2>🛒 Satış Yap</h2>
+            <form id="sale-form">
+                <select id="sale-customer" class="product-only-field">
+                    <option value="">-- Müşteri Seçin (Opsiyonel / Perakende) --</option>
+                </select>
+
+                <select id="sale-category" required>
+                    <option value="">-- Ürün Kategorisi Seçin --</option>
+                    <option value="Kolye">Kolye</option>
+                    <option value="Bileklik">Bileklik</option>
+                    <option value="Küpe">Küpe</option>
+                    <option value="Yüzük">Yüzük</option>
+                    <option value="Zincir Erkek">Zincir Erkek</option>
+                    <option value="Bileklik Erkek">Bileklik Erkek</option>
+                    <option value="Tamirat">Tamirat</option>
+                </select>
+
+                <input type="text" id="sale-motif" class="product-only-field" placeholder="Motif / Model Detayı (Örn: Baget, Kelebek)" required>
+                <input type="number" step="0.01" id="sale-gram" class="product-only-field" placeholder="Gramaj (gr)" required>
+                <input type="number" step="0.01" id="sale-cost" class="product-only-field" placeholder="Maliyet (TL)" required>
+                <input type="number" step="0.01" id="sale-price" placeholder="Satış Fiyatı (TL)" required>
+
+                <button type="submit">Satışı Kaydet</button>
+            </form>
+
+            <h3>Satış Geçmişi</h3>
+            <ul id="sale-list"></ul>
+        </section>
+
+        <!-- 3. KÂR ÖZETİ VE GRAFİK MODÜLÜ -->
+        <section class="card">
+            <h2>📊 Kâr Analizi</h2>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span>Toplam Ciro</span>
+                    <strong id="total-revenue">0 TL</strong>
+                </div>
+                <div class="stat-box">
+                    <span>Toplam Maliyet</span>
+                    <strong id="total-cost">0 TL</strong>
+                </div>
+                <div class="stat-box profit-box">
+                    <span>Net Kâr</span>
+                    <strong id="total-profit">0 TL</strong>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="profitChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- SİLME ONAY MODALI -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Silme Onayı</h3>
+            <p id="modal-text">Bu kaydı silmek istediğinize emin misiniz?</p>
+            <div class="modal-buttons">
+                <button id="modal-confirm-btn">🗑️ Evet, Sil</button>
+                <button id="modal-cancel-btn">❌ İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js Kütüphanesi -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
